@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/Connect AI/tools/hooks/gster-context.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/Connect AI/tools/hooks/gster-context.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

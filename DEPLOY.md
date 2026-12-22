@@ -9,7 +9,7 @@
 ```bash
 npm ci
 npm run lint          # tsc --noEmit
-npm test              # vitest — 45개 테스트
+npm test              # vitest
 npm run audio:check   # 오디오와 문장 데이터 일치 확인
 npm run build         # dist/ 생성
 npm start             # NODE_ENV=production 으로 로컬 확인 → http://localhost:3000
@@ -23,12 +23,12 @@ npm start             # NODE_ENV=production 으로 로컬 확인 → http://loca
 |---|---|
 | `Modal.test.tsx` | ESC·포커스 트랩·배경 스크롤 잠금·포커스 복원 |
 | `pwa.test.ts` | 북마크 저장/읽기 키 일치, 카톡 인앱 브라우저 감지 |
-| `App.test.tsx` | 탭 3개, 검색·북마크 동작, 모달이 모두 dialog 로 열릴 것 |
+| `App.test.tsx` | 탭 4개, 검색·북마크 동작, 모달이 모두 dialog 로 열릴 것 |
 | `analytics.test.ts` | 껐을 때 정말 안 보낼 것, 오프라인 기록이 유실되지 않을 것 |
 
 ### 오디오는 반드시 커밋되어 있어야 합니다
 
-`public/audio/` 의 169개 파일은 **저장소에 커밋된 상태로 배포**됩니다.
+`public/audio/` 의 소리 파일은 **저장소에 커밋된 상태로 배포**됩니다.
 
 생성 스크립트가 macOS의 `say` 명령을 쓰기 때문에 리눅스 컨테이너 안에서는 재생성할 수 없습니다.
 Dockerfile도 `npm run build`만 실행하고 오디오는 만들지 않습니다.
@@ -47,7 +47,7 @@ npm run audio -- --backend=google      # 실제 필리핀어 음성 (GOOGLE_TTS_
 
 | | GitHub Pages | Cloud Run |
 |---|---|---|
-| 링크 | `https://gijotour.github.io/gijotlak/` | `https://gijo-tour-xxxx.a.run.app` |
+| 링크 | `https://gijotour.github.io/gijotalk/` | `https://gijo-tour-xxxx.a.run.app` |
 | 배포 | **push 하면 자동** | `gcloud run deploy` 수동 |
 | 회화·발음·오프라인·설치 | ✅ | ✅ |
 | 전광판·북마크·발음체크 | ✅ | ✅ |
@@ -63,7 +63,7 @@ Pages 빌드는 `VITE_STATIC_BUILD=true` 로 나가서 **서버가 필요한 기
 
 ### GitHub Pages
 
-`gijotour/클루드` 또는 `main` 에 push 하면 `.github/workflows/pages.yml` 이 자동 배포합니다.
+`main` 에 push 하면 `.github/workflows/pages.yml` 이 자동 배포합니다.
 수동 실행: Actions 탭 → Deploy to GitHub Pages → Run workflow
 
 서브패스(`/<저장소이름>/`)로 서빙되므로 `BASE_PATH` 가 필요합니다. 워크플로가
@@ -78,15 +78,16 @@ cd /tmp/pages && python3 -m http.server 4321
 # → http://localhost:4321/<저장소이름>/
 ```
 
-> 📝 **저장소 이름이 `gijotlak` 입니다 — `gijotalk` 의 오타입니다.**
-> 이름을 바꾸려면 GitHub → Settings → 맨 위 Repository name → `gijotalk` → Rename.
-> 코드에는 이름이 박혀 있지 않으므로 **고칠 파일은 없습니다.** 다음 push 부터
-> `https://gijotour.github.io/gijotalk/` 로 나갑니다. 바꾼 뒤 할 일은 두 가지입니다.
+> 📝 **예전 저장소 이름은 `gijotlak` 이었습니다(오타).** 지금은 `gijotalk` 이고,
+> 옛 주소 `https://gijotour.github.io/gijotlak/` 는 새 주소로 넘어가지 않고 404 가 뜹니다
+> (2026-12-22 확인). 옛 주소를 받은 분에게는 새 링크를 다시 보내야 합니다.
 >
-> 1. `TRAVELER_GUIDE.md` 안내문의 링크를 새 주소로 고치기
-> 2. 이미 옛 주소를 받은 분들에게 새 링크 다시 보내기
->    (GitHub 이 옛 주소를 새 주소로 넘겨주긴 하지만, 홈 화면에 **설치해 둔 앱**은
->    옛 주소에 묶여 있어 오프라인 저장분이 따라오지 않습니다)
+> 저장소 이름을 또 바꾸게 되면 앱 코드는 고칠 것이 없지만, 다음은 직접 해야 합니다.
+>
+> 1. `TRAVELER_GUIDE.md` 안내문과 `README.md`, 이 문서의 링크를 새 주소로 고치기
+> 2. 이 앱으로 거는 링크 고치기: 홈페이지(`Labs` 저장소), GIJO Drink 배너(`gijodrink` 저장소)
+> 3. 이미 옛 주소를 받은 분들에게 새 링크 다시 보내기
+>    (홈 화면에 **설치해 둔 앱**도 옛 주소에 묶여 있어 오프라인 저장분이 따라오지 않습니다)
 
 ---
 
@@ -154,7 +155,7 @@ https://<앱주소>/?key=<APP_ACCESS_CODE 값>
 >
 > **꼭 카톡 말고 Safari(아이폰)나 Chrome(안드로이드)으로 열어줘.**
 > 열면 위에 "홈 화면에 추가" 안내 나오는데 그거 꼭 해줘. 안 하면 현지에서 안 열려.
-> 추가하고 나서 아래로 내려서 **"받기" 버튼 한 번 눌러줘** (발음 파일 저장, 1.5MB).
+> 추가하고 나서 앱 위쪽에 있는 **"받기" 버튼 한 번 눌러줘** (발음 파일 저장, 약 3MB).
 > 이거까지 해야 데이터 없이 완전히 돼.
 
 ---
@@ -234,9 +235,9 @@ const VERSION = 'v6';   // v5 → v6
 `src/config.ts` 한 줄만 고치면 됩니다.
 
 ```ts
-export const ENABLED_COUNTRY_IDS: CountryId[] = ['ph', 'en'];
+export const ENABLED_COUNTRY_IDS: CountryId[] = ['ph', 'en', 'vn'];
 // → ['ph', 'en', 'vn', 'th', 'id', 'la']
 ```
 
 데이터·타입·UI 는 이미 6개 트랙을 전부 지원합니다.
-새로 연 나라는 `npm run audio -- --lang=vn` 으로 오디오만 만들어 커밋하면 됩니다.
+새로 연 나라는 `npm run audio -- --lang=th` 처럼 오디오만 만들어 커밋하면 됩니다.

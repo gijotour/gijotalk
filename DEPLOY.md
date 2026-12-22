@@ -24,6 +24,7 @@ npm start             # NODE_ENV=production 으로 로컬 확인 → http://loca
 | `Modal.test.tsx` | ESC·포커스 트랩·배경 스크롤 잠금·포커스 복원 |
 | `pwa.test.ts` | 북마크 저장/읽기 키 일치, 카톡 인앱 브라우저 감지 |
 | `App.test.tsx` | 탭 4개, 검색·북마크 동작, 모달이 모두 dialog 로 열릴 것 |
+| `EntryGuideModal.test.tsx` | 베트남 온라인 입국신고·전자담배 금지, 필리핀 e-Travel 안내가 빠지지 않을 것 |
 | `analytics.test.ts` | 껐을 때 정말 안 보낼 것, 오프라인 기록이 유실되지 않을 것 |
 
 ### 오디오는 반드시 커밋되어 있어야 합니다
